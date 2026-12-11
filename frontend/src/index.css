@@ -1,0 +1,50 @@
+@import "tailwindcss";
+:root { --red1:#FF0033; --red2:#B00020; --grey:#A1A1A1; --grad:linear-gradient(135deg,#FF0033,#B00020); }
+html { background:#000; }
+body { margin:0; background:#000; color:#fff; font-family:Poppins,sans-serif; font-weight:400; overflow-x:hidden; }
+h1,h2,h3,button,.display { font-weight:700; letter-spacing:-0.04em; }
+::selection { background:var(--red1); color:#fff; }
+:focus-visible { outline:2px solid var(--red1); outline-offset:4px; }
+.grain { position:fixed; inset:0; z-index:90; pointer-events:none; opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.outline { color:transparent; -webkit-text-stroke:1.5px #fff; }
+.glass { background:rgba(10,10,10,.6); backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.1); }
+.glow:hover { box-shadow:0 0 40px rgba(255,0,51,.55), 0 0 90px rgba(176,0,32,.35); }
+.blob { position:absolute; width:46vw; height:46vw; border-radius:50%; background:var(--grad); filter:blur(140px); opacity:.22; animation:drift 18s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes drift { to { transform:translate(12vw,8vh) scale(1.2); } }
+.marquee { display:flex; width:max-content; animation:slide 28s linear infinite; }
+@keyframes slide { to { transform:translateX(-50%); } }
+.gborder { position:relative; }
+.gborder::before { pointer-events:none; content:""; position:absolute; inset:0; padding:1px; border-radius:inherit; background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.7; }
+.cursor-dot,.cursor-ring { position:fixed; top:0; left:0; z-index:100; pointer-events:none; border-radius:50%; }
+.cursor-dot { width:8px; height:8px; background:#fff; margin:-4px 0 0 -4px; }
+.cursor-ring { width:44px; height:44px; margin:-22px 0 0 -22px; border:1px solid #fff; display:grid; place-items:center; font-size:10px; font-weight:700; transition:background .25s,border-color .25s; }
+.cursor-ring.hot { background:var(--grad); border-color:transparent; }
+@media (pointer:coarse) { .cursor-dot,.cursor-ring { display:none; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+
+.glow { transition:box-shadow .3s, filter .3s, transform .2s; }
+.glow:active { box-shadow:0 0 60px rgba(255,0,51,.9), 0 0 140px rgba(176,0,32,.6); filter:brightness(1.15); }
+.glow:focus-visible { box-shadow:0 0 40px rgba(255,0,51,.7); }
+.skip { position:fixed; top:-60px; left:16px; z-index:200; background:var(--grad); padding:10px 18px; border-radius:99px; font-weight:700; }
+.skip:focus { top:16px; }
+.orbit-ring { position:relative; width:min(88vw,520px); aspect-ratio:1; margin:auto; --r:min(36vw,210px); }
+.orbit-ring::before { content:""; position:absolute; inset:calc(50% - var(--r)); border:1px dashed rgba(255,0,51,.5); border-radius:50%; }
+.orbit-item { position:absolute; top:50%; left:50%; width:96px; height:96px; margin:-48px 0 0 -48px; border-radius:50%;
+  display:grid; place-items:center; text-align:center; font-size:11px; font-weight:700; padding:8px;
+  animation:orbit 26s linear infinite; animation-delay:calc(var(--i) * -5.2s); cursor:pointer; }
+.orbit-ring:hover .orbit-item, .orbit-ring:focus-within .orbit-item { animation-play-state:paused; }
+@keyframes orbit { from { transform:rotate(0deg) translateX(var(--r)) rotate(0deg); } to { transform:rotate(360deg) translateX(var(--r)) rotate(-360deg); } }
+@media (prefers-reduced-motion:reduce) {
+  .word { opacity:1 !important; } .step { opacity:1 !important; } .line { transform:none !important; }
+  #features { height:auto !important; overflow:visible !important; padding:4rem 1.5rem; }
+  #track { flex-direction:column !important; transform:none !important; padding:0 !important; }
+  #track > * { width:100% !important; height:auto !important; margin:0 !important; min-height:200px; }
+  .orbit-item { animation:none; transform:rotate(calc(var(--i) * 72deg)) translateX(var(--r)) rotate(calc(var(--i) * -72deg)); }
+}
+@media (max-width:767px) {
+  #features { height:auto !important; overflow:visible !important; padding:5rem 1.5rem; }
+  #track { flex-direction:column !important; padding:0 !important; }
+  #track > * { width:100% !important; height:auto !important; margin:0 !important; min-height:220px; }
+}
